@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  --color-ink: #0f172a;
+  --color-ocean: #123866;
+  --color-mist: #f5f7fb;
+  --color-line: #dbe3ef;
+  --color-brand-50: #edf7ff;
+  --color-brand-100: #d6edff;
+  --color-brand-200: #acd8ff;
+  --color-brand-500: #2874d0;
+  --color-brand-700: #174f96;
+  --color-brand-900: #102e55;
+  --color-tealmark: #15a3a3;
+  --color-ambermark: #c88418;
+  --color-rosemk: #d34d65;
+
+  --shadow-panel: 0 16px 40px rgba(19, 43, 75, 0.08);
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f7fb;
+  color: #0f172a;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.btn-primary {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-900 px-4 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-100;
+}
+
+.btn-secondary {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-brand-500 hover:text-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-100;
+}
+
+.icon-button {
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-brand-900 focus:outline-none focus:ring-4 focus:ring-brand-100;
+}
+
+.select-control {
+  @apply h-10 rounded-lg border border-line bg-white px-3 text-sm text-slate-700 outline-none transition hover:border-brand-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium;
+}
+
+.section-title {
+  @apply text-lg font-semibold text-brand-900;
+}
+
+.detail-panel {
+  @apply rounded-xl border border-line bg-white p-5 shadow-panel;
+}
+
+.chart-box {
+  @apply rounded-xl border border-line bg-white p-3;
+}
+
+.table-wrap {
+  @apply overflow-hidden rounded-xl border border-line bg-white;
+}
+
+.data-table {
+  @apply w-full border-collapse text-left text-sm;
+}
+
+.data-table thead {
+  @apply bg-slate-50 text-xs uppercase text-slate-500;
+}
+
+.data-table th,
+.data-table td {
+  @apply border-b border-line px-3 py-3 align-top;
+}
+
+.data-table tbody tr:last-child td {
+  @apply border-b-0;
+}
+
+.data-table tbody tr {
+  @apply transition hover:bg-brand-50;
+}
+
+.org-grid {
+  @apply grid gap-3 md:grid-cols-3;
+}
+
+.org-node {
+  @apply rounded-xl border border-line bg-slate-50 p-4;
+}
+
+.org-node h4 {
+  @apply text-sm font-semibold text-brand-900;
+}
+
+.org-node span {
+  @apply rounded-md bg-white px-2 py-1 text-xs font-medium text-slate-600;
+}
+
+.org-node p {
+  @apply mt-3 text-sm leading-6 text-slate-600;
+}
+
+.news-row {
+  @apply rounded-xl border border-line bg-white p-4;
+}
+
+.news-row h4 {
+  @apply mt-2 text-sm font-semibold leading-6 text-slate-800;
+}
+
+.news-row p {
+  @apply mt-1 text-sm leading-6 text-slate-500;
+}
+
+.salary-row {
+  @apply flex items-center justify-between gap-3 rounded-lg bg-slate-50 p-3;
+}
+
+.flow-list {
+  @apply space-y-3;
+}
+
+.flow-row {
+  @apply grid gap-3 rounded-xl border border-line bg-slate-50 p-3;
+}
+
+.flow-company {
+  @apply rounded-lg bg-white px-3 py-2 text-sm font-semibold text-brand-900 ring-1 ring-line;
+}
+
+.flow-company.target {
+  @apply bg-brand-50 text-brand-700 ring-brand-100;
+}
+
+.flow-arrow {
+  @apply flex items-center justify-center gap-1 text-brand-700;
+}
+
+.flow-arrow span {
+  @apply h-px flex-1 bg-brand-200;
+}
+
+.flow-meta {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500;
+}
+
+.flow-meta strong {
+  @apply text-sm text-slate-800;
+}
+
+.insight-box {
+  @apply rounded-xl border border-line bg-white p-4;
+}
+
+.insight-box h3 {
+  @apply text-base font-semibold text-brand-900;
+}
+
+.summary-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 1280px) {
+  .detail-panel {
+    position: sticky;
+    top: 7rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .flow-row {
+    grid-template-columns: 1fr 72px 1fr 1.4fr;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .data-table th:nth-child(3),
+  .data-table td:nth-child(3),
+  .data-table th:nth-child(4),
+  .data-table td:nth-child(4) {
+    display: none;
+  }
+}
